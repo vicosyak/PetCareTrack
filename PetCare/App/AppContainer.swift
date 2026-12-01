@@ -26,8 +26,9 @@ final class AppContainer: ViewModelFactory {
     }	
 	
     static func live() -> AppContainer {
+        let configuration = APIConfiguration.fromEnvironment()
         let networkClient = URLSessionNetworkClient()
-        let remoteService = RemoteBreedService(client: networkClient)
+        let remoteService = RemoteBreedService(client: networkClient, configuration: configuration)
         let cachedService = CachingBreedService(wrapping: remoteService)
         return AppContainer(
             petRepository: FilePetRepository(),

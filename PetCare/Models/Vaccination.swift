@@ -26,10 +26,11 @@ struct Vaccination: Identifiable, Equatable, Codable {
         DateFormats.date(date)
     }
 
-    /// Чи настав час наступного щеплення (безпечне розгортання Optional через guard let).
+/// Чи настав час наступного щеплення (порівняння початків дня).
     var isDue: Bool {
         guard let next = nextDueDate else { return false }
-        return next <= Date()
+        let calendar = Calendar.current
+        return calendar.startOfDay(for: next) <= calendar.startOfDay(for: Date())
     }
 
     /// Скільки днів до наступного щеплення (від'ємне — прострочено); nil, якщо дату не вказано.

@@ -128,12 +128,15 @@ final class FilePetRepository: PetRepository {
         }
     }
     private static func savePets(_ pets: [Pet], to url: URL, encoder: JSONEncoder) {
-            do {
-                let folder = url.deletingLastPathComponent()
-                try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
-                let data = try encoder.encode(pets)
-                try data.write(to: url, options: Data.WritingOptions.atomic)
-            } catch {	
-            }
+        do {
+            let folder = url.deletingLastPathComponent()
+            try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+            let data = try encoder.encode(pets)
+            try data.write(to: url, options: Data.WritingOptions.atomic)
+        } catch {
+            #if DEBUG
+            print("Failed to save pets to \(url.path): \(error)")
+            #endif
         }
+    }
     }
